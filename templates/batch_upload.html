@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Batch Student Prediction</h1>
+
+        <form action="/batch-upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv" required>
+            <button type="submit">Upload CSV and Predict</button>
+        </form>
+
+        {% if results %}
+        <h2>Batch Prediction Results</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quiz Avg</th>
+                        <th>Assignment</th>
+                        <th>Attendance</th>
+                        <th>Predicted Risk</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        <td>{{ row.quiz_avg }}</td>
+                        <td>{{ row.assignment_completion }}</td>
+                        <td>{{ row.attendance }}</td>
+                        <td>{{ row.predicted_risk }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+    </div>
+</body>
+</html>
